@@ -1,0 +1,13 @@
+# Koneksi basis data lokal: salin koneksi.example.php menjadi koneksi.php
+koneksi.php
+
+# Salinan basis data berisi nama dan nomor telepon; jangan diunggah
+*.sql.bak
+backup/
+backup_*.sql
+tabungansampahku.sql
+tabungansampahku_terbaru.sql
+data_02_rapikan_nama_data_uji.sql
+
+# Berkas skripsi pribadi
+skripsi/

@@ -1,0 +1,75 @@
+/* ===========================================================
+   super_admin_lte.css
+   Kustomisasi ringan DI ATAS AdminLTE 3.
+   Aturan main: file ini dimuat PALING AKHIR di <head>, jadi
+   semua yang ditulis di sini akan menimpa gaya bawaan AdminLTE.
+   Jangan pernah mengedit adminlte.min.css langsung — kalau
+   nanti update versi, semua perubahanmu akan hilang.
+   =========================================================== */
+
+/* ---- 1. Warna merek (hijau Karangsewu) -------------------- */
+:root{
+  --ks-green:      #2e7d32;
+  --ks-green-dark: #1b5e20;
+}
+
+/* AdminLTE memakai .bg-success / .btn-success dari Bootstrap.
+   Di-override supaya hijaunya sesuai identitas Bank Sampah.   */
+.bg-success,
+.btn-success,
+.small-box.bg-success,
+.sidebar-dark-success .nav-sidebar > .nav-item > .nav-link.active{
+  background-color: var(--ks-green) !important;
+  border-color: var(--ks-green) !important;
+}
+.btn-success:hover{ background-color: var(--ks-green-dark) !important; }
+.card-success.card-outline{ border-top-color: var(--ks-green) !important; }
+.text-success{ color: var(--ks-green) !important; }
+.btn-outline-success{ color: var(--ks-green); border-color: var(--ks-green); }
+.btn-outline-success:hover{ background-color: var(--ks-green); border-color: var(--ks-green); }
+
+/* ---- 2. Brand & user panel di sidebar --------------------- */
+.brand-link .brand-image-icon{
+  float: left;
+  margin: 0 .5rem 0 .3rem;
+  line-height: 1.4;
+  font-size: 1.25rem;
+  color: #7ddc84;
+}
+.user-panel .image{
+  width: 2.1rem;
+  text-align: center;
+  padding-left: .8rem;
+}
+.user-panel .image i{ font-size: 1.4rem; }
+.user-panel .info{ padding: 0 5px 0 10px; line-height: 1.2; }
+
+/* ---- 3. Peta Leaflet -------------------------------------- */
+/* z-index:0 membuat "stacking context" sendiri, supaya lapisan
+   internal Leaflet (z-index 400+) tidak menimpa navbar/sidebar. */
+#adminMap{
+  height: 460px;
+  width: 100%;
+  z-index: 0;
+}
+@media (max-width: 991.98px){ #adminMap{ height: 340px; } }
+
+/* ---- 4. Tabel & status ------------------------------------ */
+.table td, .table th{ vertical-align: middle; }
+.table-sm td, .table-sm th{ padding: .45rem .5rem; }
+
+/* baris "memuat" / "kosong" */
+.table .state-cell{
+  text-align: center;
+  color: #869099;
+  padding: 1.6rem .5rem !important;
+}
+
+/* ---- 5. Panel konten (satu panel tampil dalam satu waktu) -- */
+/* [hidden] sudah di-handle Bootstrap, ini hanya animasi masuk. */
+.content-panel{ animation: ks-fade .18s ease-out; }
+@keyframes ks-fade{ from{ opacity:0; transform: translateY(4px); } to{ opacity:1; transform:none; } }
+
+/* ---- 6. Aksi cepat di ikhtisar ---------------------------- */
+.small-box .icon > i{ opacity: .28; }
+.progress-group{ margin-bottom: 1rem; }

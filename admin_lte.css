@@ -1,0 +1,171 @@
+/* ===========================================================
+   admin_lte.css
+   Kustomisasi AdminLTE 3 untuk Dashboard Admin Karangsewu.
+
+   Dimuat PALING AKHIR di <head>, jadi semua aturan di sini
+   menimpa gaya bawaan AdminLTE. Jangan mengedit adminlte.min.css
+   langsung — perubahannya akan hilang saat versi diperbarui.
+
+   File ini punya dua bagian:
+     1. Identitas warna (hijau Karangsewu)
+     2. Lapisan kompatibilitas — gaya untuk class lama yang masih
+        dipakai admin.js dan admin.ui.js. Keduanya sengaja TIDAK
+        diubah, sehingga seluruh logika dashboard tetap utuh;
+        yang berganti hanya tampilannya.
+   =========================================================== */
+
+/* ---------- 1. Identitas warna ---------------------------- */
+:root{
+  --ks-green:      #2e7d32;
+  --ks-green-dark: #1b5e20;
+  --ks-danger:     #d84343;
+}
+
+.bg-success,
+.btn-success,
+.small-box.bg-success,
+.sidebar-dark-success .nav-sidebar > .nav-item > .nav-link.active{
+  background-color: var(--ks-green) !important;
+  border-color: var(--ks-green) !important;
+}
+.btn-success:hover{ background-color: var(--ks-green-dark) !important; }
+.card-success.card-outline{ border-top-color: var(--ks-green) !important; }
+.text-success{ color: var(--ks-green) !important; }
+.btn-outline-success{ color: var(--ks-green); border-color: var(--ks-green); }
+.btn-outline-success:hover{ background-color: var(--ks-green); border-color: var(--ks-green); }
+
+.brand-link .brand-image-icon{
+  float: left;
+  margin: 0 .5rem 0 .3rem;
+  line-height: 1.4;
+  font-size: 1.25rem;
+  color: #7ddc84;
+}
+.user-panel .image{ width: 2.1rem; text-align: center; padding-left: .8rem; }
+.user-panel .image i{ font-size: 1.4rem; }
+.user-panel .info{ padding: 0 5px 0 10px; line-height: 1.2; }
+
+.content-panel{ animation: ks-fade .18s ease-out; }
+@keyframes ks-fade{ from{ opacity:0; transform: translateY(4px); } to{ opacity:1; transform:none; } }
+
+.table td, .table th{ vertical-align: middle; }
+.table-sm td, .table-sm th{ padding: .45rem .5rem; }
+.small-box .icon > i{ opacity: .28; }
+
+
+/* ===========================================================
+   2. LAPISAN KOMPATIBILITAS
+   Class di bawah ini dihasilkan oleh admin.js / admin.ui.js.
+   Tanpa aturan ini, elemen yang dibuat JavaScript akan tampil
+   tanpa gaya setelah admin.css tidak lagi dipakai.
+   =========================================================== */
+
+/* ---- Tombol dalam tabel: admin.js menulis "btn sm" dan
+        "btn danger sm" (bukan penamaan Bootstrap) ----------- */
+.btn.sm{
+  padding: .15rem .5rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  border-radius: .2rem;
+}
+.btn.sm:not(.danger){
+  color: #fff;
+  background-color: var(--ks-green);
+  border-color: var(--ks-green);
+}
+.btn.sm:not(.danger):hover{ background-color: var(--ks-green-dark); }
+.btn.danger{
+  color: #fff;
+  background-color: var(--ks-danger);
+  border-color: var(--ks-danger);
+}
+.btn.danger:hover{ background-color: #b12222; border-color: #b12222; }
+
+/* ---- Efek ripple dari admin.ui.js -------------------------
+   Ripple disisipkan sebagai <span> di dalam tombol, jadi
+   tombolnya perlu jadi acuan posisi dan memotong luapan.      */
+.btn{ position: relative; overflow: hidden; }
+.ripple{
+  position: absolute; border-radius: 50%; pointer-events: none;
+  opacity: .3; background: #fff; transform: scale(0);
+  animation: ks-ripple .42s ease-out forwards;
+}
+@keyframes ks-ripple{ to{ transform: scale(18); opacity: 0 } }
+
+/* ---- Sel tabel khusus ------------------------------------- */
+.num{ text-align: right; white-space: nowrap; }
+.empty{ text-align: center; color: #869099; padding: 1.4rem .5rem; }
+.hide-mobile{ display: table-cell; }
+@media (max-width: 720px){ .hide-mobile{ display: none } }
+
+/* Baris "Memuat…" / "tidak ada data" yang disisipkan admin.js */
+.table .state-cell{ text-align:center; color:#869099; padding:1.6rem .5rem !important; }
+
+/* ---- Label status penarikan ------------------------------- */
+.status-pill{
+  padding: .25rem .5rem; border-radius: 999px; font-weight: 700;
+  font-size: .75rem; white-space: nowrap; display: inline-block;
+}
+.status-pill.pending  { background:#fff3e0; color:#e65100 }
+.status-pill.disetujui{ background:#eef6ee; color:var(--ks-green-dark) }
+.status-pill.ditolak  { background:#fdecea; color:var(--ks-danger) }
+
+/* ---- Kotak kalkulasi harga x berat ------------------------ */
+.calc{
+  margin: .75rem 0 .25rem; padding: .75rem;
+  border: 1px dashed #d6e4d8; border-radius: .5rem;
+  background: rgba(46,125,50,.06);
+  font-weight: 700; display: grid; gap: .35rem;
+}
+.calc strong{ font-weight: 800 }
+
+/* ---- Modal warisan ----------------------------------------
+   admin.js membuka modal dengan menambah class "open"
+   (bukan lewat Bootstrap). Aturan .modal.open lebih spesifik
+   daripada .modal milik Bootstrap, jadi selalu menang.        */
+.modal{ overflow: auto; }
+.modal.open{ display: block; }
+.modal__backdrop{ position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+.modal__content{
+  position: relative; z-index: 1; margin: 7vh auto; width: min(560px, 94vw);
+  background: #fff; border-radius: .5rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.3); padding: 1.25rem;
+}
+
+/* ---- Kolom password & pengukur kekuatan ------------------- */
+.pw-wrap{ position: relative; display: block }
+.pw-wrap input{ width: 100%; padding-right: 2.75rem }
+.pw-toggle{
+  position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+  width: 2.1rem; height: 2.1rem; border-radius: .25rem; cursor: pointer;
+  border: 1px solid #ced4da; background: #f8f9fa; line-height: 1;
+}
+.pw-toggle.active{ background: #e8f5e9 }
+
+.pw-meter{ display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0 }
+.pw-meter__bar{
+  flex: 1; height: .5rem; border-radius: .5rem;
+  background: #e9ecef; position: relative; overflow: hidden;
+}
+.pw-meter__bar::after{
+  content: ''; position: absolute; inset: 0 100% 0 0; border-radius: .5rem;
+  background: linear-gradient(90deg,#ef5350,#ffca28,#66bb6a);
+  transition: inset .22s;
+}
+.pw-meter--25  .pw-meter__bar::after{ inset: 0 75% 0 0 }
+.pw-meter--50  .pw-meter__bar::after{ inset: 0 50% 0 0 }
+.pw-meter--75  .pw-meter__bar::after{ inset: 0 25% 0 0 }
+.pw-meter--100 .pw-meter__bar::after{ inset: 0 0 0 0 }
+.pw-meter__text{ font-size: .75rem; color: #45614c }
+.pw-hint{ font-size: .75rem; color: #6c757d; margin-top: .4rem }
+
+/* Label di dalam modal warisan memakai <label>Teks <input></label> */
+.modal__content label{ display: block; font-weight: 600; margin-bottom: .75rem; }
+.modal__content label > input:not([type="checkbox"]),
+.modal__content label > select{
+  display: block; width: 100%; margin-top: .25rem;
+  padding: .375rem .75rem; font-size: .875rem; font-weight: 400;
+  line-height: 1.5; color: #495057; background-color: #fff;
+  border: 1px solid #ced4da; border-radius: .25rem;
+}
+.modal__content .actions{ display: flex; gap: .5rem; }

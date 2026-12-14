@@ -1,0 +1,129 @@
+/* ===========================================================
+   desain.css — Token desain bersama
+   Dimuat PALING AKHIR di semua halaman, sesudah tema.css dan
+   mobile.css.
+
+   TUJUAN
+   Beranda memakai CSS sendiri, sedangkan ketiga dashboard
+   memakai AdminLTE. Dua teknologi berbeda itu wajar — pekerjaan
+   keduanya memang berbeda. Yang TIDAK wajar adalah keduanya
+   terasa seperti dua situs milik dua orang.
+
+   Berkas ini menyatukan bahasa visualnya: satu keluarga huruf,
+   satu skala lengkung sudut, satu skala bayangan. Frameworknya
+   tetap berbeda, tampilannya terasa satu produk.
+
+   Sebelum berkas ini:
+     - beranda  : Inter (diunduh lokal)
+     - dashboard: meminta "Source Sans Pro" yang tidak pernah
+                  diunduh, sehingga jatuh ke huruf bawaan sistem
+                  (Segoe UI di Windows) — inilah penyebab utama
+                  keduanya terasa berbeda
+   =========================================================== */
+
+/* =====================================================
+   1. Token
+   Lengkung sengaja BERTINGKAT, bukan satu angka untuk semua.
+   Permukaan pemasaran (beranda) boleh lebih membulat; permukaan
+   kerja (dashboard) lebih tegas agar terasa padat dan serius.
+   Yang disamakan adalah skalanya, bukan nilainya.
+   ===================================================== */
+:root{
+  --ks-hijau:        #2e7d32;
+  --ks-hijau-gelap:  #1b5e20;
+
+  --ks-r-sm: 8px;    /* tombol, isian */
+  --ks-r-md: 12px;   /* kartu dashboard */
+  --ks-r-lg: 16px;   /* kartu beranda */
+
+  --ks-bayang-1: 0 1px 3px rgba(16,24,20,.08), 0 1px 2px rgba(16,24,20,.06);
+  --ks-bayang-2: 0 6px 18px rgba(16,24,20,.10);
+  --ks-bayang-3: 0 18px 48px rgba(16,24,20,.12);
+
+  --ks-huruf: Inter, "Plus Jakarta Sans", system-ui, -apple-system,
+              "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* home.css memakai --radius & --shadow, login.css memakai --radius.
+     Ditarik ke token bersama agar ketiganya satu sumber. */
+  --radius: var(--ks-r-lg);
+  --shadow: var(--ks-bayang-3);
+}
+
+/* =====================================================
+   2. Huruf
+   AdminLTE menetapkan font-family pada selector `body`.
+   Aturan di bawah kespesifikannya sama dan dimuat belakangan,
+   jadi menang tanpa perlu !important.
+   Bootstrap sudah mengatur tombol & isian mewarisi huruf induk,
+   sehingga cukup satu baris ini.
+   ===================================================== */
+body{ font-family: var(--ks-huruf); }
+
+/* Angka pada kartu statistik dibuat rata lebarnya supaya tidak
+   bergoyang saat animasi hitung berjalan di beranda. */
+.small-box .inner h3,
+.stat .num,
+.info-box-number{ font-variant-numeric: tabular-nums; }
+
+/* =====================================================
+   3. Lengkung & bayangan pada dashboard
+   AdminLTE memakai 4px untuk semuanya — terasa jauh lebih kaku
+   dibanding beranda yang 16px. Dinaikkan ke tingkat menengah.
+   ===================================================== */
+.card,
+.small-box,
+.info-box,
+.callout,
+.modal__content{ border-radius: var(--ks-r-md); }
+
+.card,
+.small-box,
+.info-box{ box-shadow: var(--ks-bayang-2); }
+
+.card-header:first-child{
+  border-top-left-radius: calc(var(--ks-r-md) - 1px);
+  border-top-right-radius: calc(var(--ks-r-md) - 1px);
+}
+.card-footer:last-child{
+  border-bottom-left-radius: calc(var(--ks-r-md) - 1px);
+  border-bottom-right-radius: calc(var(--ks-r-md) - 1px);
+}
+
+/* -----------------------------------------------------
+   Tombol.
+   Tombol yang berada di dalam .input-group atau .btn-group
+   sengaja dikembalikan ke sudut siku, lalu hanya sudut
+   TERLUAR kelompoknya yang dilengkungkan — kalau tidak,
+   sudut di tengah kelompok ikut membulat dan terlihat pecah.
+   ----------------------------------------------------- */
+.btn{ border-radius: var(--ks-r-sm); }
+.btn-tool{ border-radius: var(--ks-r-sm); }
+
+.input-group .btn,
+.btn-group > .btn{ border-radius: 0; }
+
+.btn-group > .btn:first-child{
+  border-top-left-radius: var(--ks-r-sm);
+  border-bottom-left-radius: var(--ks-r-sm);
+}
+.btn-group > .btn:last-child{
+  border-top-right-radius: var(--ks-r-sm);
+  border-bottom-right-radius: var(--ks-r-sm);
+}
+.input-group > .input-group-prepend:first-child > .btn:first-child{
+  border-top-left-radius: var(--ks-r-sm);
+  border-bottom-left-radius: var(--ks-r-sm);
+}
+.input-group > .input-group-append:last-child > .btn:last-child{
+  border-top-right-radius: var(--ks-r-sm);
+  border-bottom-right-radius: var(--ks-r-sm);
+}
+
+/* =====================================================
+   4. Bayangan di mode gelap
+   Bayangan hitam tipis tidak terlihat di atas latar gelap.
+   Dipekatkan agar kartu tetap punya kedalaman.
+   ===================================================== */
+html.dark-mode .card,
+html.dark-mode .small-box,
+html.dark-mode .info-box{ box-shadow: 0 6px 18px rgba(0,0,0,.45); }
