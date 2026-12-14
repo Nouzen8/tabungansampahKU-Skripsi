@@ -1,0 +1,121 @@
+/* ===========================================================
+   mobile.css — Polesan layar kecil & kerapian tata letak
+   Dimuat setelah tema.css di semua halaman.
+
+   Warga desa jauh lebih banyak yang punya HP daripada laptop,
+   jadi tampilan layar sempit diperlakukan sebagai kebutuhan
+   utama, bukan tambahan.
+   =========================================================== */
+
+/* =====================================================
+   1. Kerapian: kartu sebaris jadi sama tinggi
+   Bootstrap tidak meregangkan kartu, sehingga dua kartu
+   bersebelahan sering berbeda tinggi dan terlihat miring.
+   Aturan dibatasi pada kartu yang menjadi SATU-SATUNYA isi
+   kolomnya, agar kolom berisi beberapa kartu tidak rusak.
+   ===================================================== */
+@media (min-width: 992px){
+  .row > [class*="col-"] > .card:only-child{ height:calc(100% - 1rem) }
+}
+
+/* =====================================================
+   2a. Ukuran minimum tombol di semua perangkat
+   Hasil uji kotak hitam KH-11-05 (14 Des 2026): tombol ikon .btn-xs
+   pada tabel super admin hanya selebar 21–22 piksel di layar desktop,
+   di bawah batas 24 × 24 piksel (WCAG 2.2, kriteria 2.5.8). Aturan
+   di bawah berlaku di semua perangkat, tidak hanya layar sentuh.
+   ===================================================== */
+.btn-xs, .btn-sm, .btn.sm{
+  min-width:28px;
+  min-height:28px;
+}
+/* Tombol hapus yang ditolak aturan 90 hari: tetap bisa diklik agar
+   alasan penolakan dari server terbaca, tetapi tampak redup. */
+.btn-terkunci{ opacity:.55 }
+
+/* =====================================================
+   2. Sasaran sentuh
+   Tombol .btn-xs di dalam tabel hanya setinggi ~22px —
+   terlalu kecil untuk jempol. Pada perangkat sentuh
+   ukurannya dinaikkan tanpa mengubah tampilan di desktop.
+   ===================================================== */
+@media (hover: none) and (pointer: coarse){
+  .btn-xs, .btn-sm, .btn.sm{
+    min-height:38px;
+    padding-left:.65rem; padding-right:.65rem;
+  }
+  .btn-tool{ min-width:38px; min-height:38px }
+  .nav-sidebar .nav-link{ padding-top:.75rem; padding-bottom:.75rem }
+  .custom-control-label::before,
+  .custom-control-label::after{ width:1.25rem; height:1.25rem }
+}
+
+/* =====================================================
+   3. Layar sempit (HP)
+   ===================================================== */
+@media (max-width: 575.98px){
+
+  /* Angka besar pada small-box sering terpotong bila berupa
+     rupiah panjang seperti "Rp1.737.500". */
+  .small-box .inner h3{ font-size:1.6rem; word-break:break-word }
+  .small-box .icon{ display:none }        /* ikon besar memakan ruang */
+
+  /* Tabel: rapatkan agar lebih banyak kolom terbaca sebelum
+     perlu digeser mendatar. Pembungkus .table-responsive tetap
+     menyediakan gulir untuk sisanya. */
+  .table-sm td, .table-sm th{ padding:.4rem .4rem; font-size:.8125rem }
+
+  /* Judul kartu dan alat di kanannya sering bertabrakan. */
+  .card-header{ flex-wrap:wrap }
+  .card-header .card-title{ font-size:1rem }
+
+  /* Isian form penuh lebar, jangan berdesakan dua kolom. */
+  .form-row > [class*="col-"]{ flex:0 0 100%; max-width:100% }
+
+  /* Kaki kartu berisi paginasi: beri jarak antar tombol. */
+  .card-footer .btn{ margin-bottom:.25rem }
+
+  /* Modal warisan (ganti password, edit transaksi, verifikasi). */
+  .modal__content{ margin:4vh auto; padding:1rem; width:94vw }
+
+  /* Halaman beranda */
+  .steps{ gap:22px }                      /* nomor langkah tidak menempel */
+  /* Perkakas daftar harga ditumpuk. Sasaran yang dilebarkan adalah
+     pembungkus kotak cari, bukan input di dalamnya — batas lebarnya kini
+     ada pada pembungkus itu (lihat .harga-cari pada home.css). Aturan
+     .harga-hitung dihapus karena teksnya sudah menyatu di dalam catatan
+     kaki kartu, sehingga perataan kanan tidak lagi berpengaruh. */
+  .harga-tools{ flex-direction:column; align-items:stretch }
+  .harga-cari{ max-width:none }
+}
+
+/* =====================================================
+   4. Cegah halaman bisa digeser mendatar
+   Satu elemen yang melebar sedikit saja membuat SELURUH
+   halaman bisa digeser — gejala yang paling terasa di HP.
+   Tabel dikecualikan karena memang sengaja digulir di dalam
+   pembungkusnya sendiri.
+   ===================================================== */
+img, video, canvas, svg{ max-width:100%; height:auto }
+.content-wrapper, .container-fluid, .card-body{ min-width:0 }
+
+/* =====================================================
+   5. Peta Leaflet
+   z-index:0 membuat lapisan internal Leaflet tidak menimpa
+   navbar/sidebar. Tinggi dikurangi di layar pendek.
+   ===================================================== */
+.leaflet-container{ z-index:0 }
+@media (max-width: 575.98px){
+  #map, #adminMap{ height:300px }
+}
+
+/* =====================================================
+   6. Cetak — berguna saat laporan dicetak untuk kelurahan
+   ===================================================== */
+@media print{
+  .main-sidebar, .main-header, .main-footer,
+  .card-tools, .tombol-tema, .totop{ display:none !important }
+  .content-wrapper{ margin-left:0 !important }
+  .card{ border:1px solid #ccc !important; box-shadow:none !important }
+  a[href]:after{ content:"" }
+}

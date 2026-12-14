@@ -1,0 +1,181 @@
+/* ===========================================================
+   user_lte.css
+   Kustomisasi AdminLTE 3 untuk Dashboard User (nasabah).
+
+   Dimuat PALING AKHIR di <head>, jadi semua aturan di sini
+   menimpa gaya bawaan AdminLTE. Jangan mengedit adminlte.min.css
+   langsung — perubahannya hilang saat versi diperbarui.
+
+   Dua bagian:
+     1. Identitas warna (hijau Karangsewu)
+     2. Lapisan kompatibilitas — gaya untuk class lama yang masih
+        ditulis user.js. File JS itu sengaja tidak diubah gayanya,
+        sehingga logika dashboard tetap utuh.
+   =========================================================== */
+
+/* ---------- 1. Identitas warna ---------------------------- */
+:root{
+  --ks-green:      #2e7d32;
+  --ks-green-dark: #1b5e20;
+  --ks-danger:     #d84343;
+}
+
+.bg-success,
+.btn-success,
+.small-box.bg-success,
+.sidebar-dark-success .nav-sidebar > .nav-item > .nav-link.active{
+  background-color: var(--ks-green) !important;
+  border-color: var(--ks-green) !important;
+}
+.btn-success:hover{ background-color: var(--ks-green-dark) !important; }
+.card-success.card-outline{ border-top-color: var(--ks-green) !important; }
+.text-success{ color: var(--ks-green) !important; }
+.btn-outline-success{ color: var(--ks-green); border-color: var(--ks-green); }
+.btn-outline-success:hover{ background-color: var(--ks-green); border-color: var(--ks-green); }
+
+.brand-link .brand-image-icon{
+  float: left;
+  margin: 0 .5rem 0 .3rem;
+  line-height: 1.4;
+  font-size: 1.25rem;
+  color: #7ddc84;
+}
+.user-panel .image{ width: 2.1rem; text-align: center; padding-left: .8rem; }
+.user-panel .image i{ font-size: 1.4rem; }
+.user-panel .info{ padding: 0 5px 0 10px; line-height: 1.2; }
+
+.content-panel{ animation: ks-fade .18s ease-out; }
+@keyframes ks-fade{ from{ opacity:0; transform: translateY(4px); } to{ opacity:1; transform:none; } }
+
+.table td, .table th{ vertical-align: middle; }
+.table-sm td, .table-sm th{ padding: .45rem .5rem; }
+.small-box .icon > i{ opacity: .28; }
+
+/* Saldo bisa panjang (Rp1.737.500) — dikecilkan agar tidak terpotong */
+.small-box .inner h3{ font-size: 1.9rem; }
+@media (max-width: 400px){ .small-box .inner h3{ font-size: 1.5rem; } }
+
+/* Peta: z-index:0 membuat stacking context sendiri supaya lapisan
+   internal Leaflet tidak menimpa navbar dan sidebar. */
+#map{ height: 460px; width: 100%; z-index: 0; }
+@media (max-width: 991.98px){ #map{ height: 340px; } }
+
+
+/* ===========================================================
+   2. LAPISAN KOMPATIBILITAS
+   Class di bawah ini ditulis oleh user.js. Tanpa aturan ini,
+   elemen yang dibuat JavaScript akan tampil tanpa gaya setelah
+   user.css tidak lagi dipakai.
+   =========================================================== */
+
+/* ---- Baris kosong / "Memuat…" pada tabel ------------------ */
+.empty{
+  text-align: center;
+  color: #869099;
+  padding: 1.6rem .5rem !important;
+}
+
+/* ---- Status kunci deposito (user.js mengganti class-nya) --- */
+.lock-pill{
+  display: inline-block; padding: .25rem .6rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 700; white-space: nowrap;
+  background: #e9ecef; color: #495057;
+}
+.lock-pill.unlocked{ background: #eef6ee; color: var(--ks-green-dark); }
+.lock-pill.locked  { background: #fff3e0; color: #e65100; }
+
+/* ---- Status pengajuan penarikan --------------------------- */
+.status-pill{
+  padding: .25rem .5rem; border-radius: 999px; font-weight: 700;
+  font-size: .75rem; white-space: nowrap; display: inline-block;
+}
+.status-pill.pending  { background:#fff3e0; color:#e65100 }
+.status-pill.disetujui{ background:#eef6ee; color:var(--ks-green-dark) }
+.status-pill.ditolak  { background:#fdecea; color:var(--ks-danger) }
+
+/* ---- Ringkasan tarik saldo --------------------------------
+   Saldo tersedia dan status deposito ditaruh di atas formulir. */
+.wd-ringkas{ margin:0; border:1px solid rgba(0,0,0,.125); border-radius:.4rem }
+.wd-ringkas > div{ display:flex; justify-content:space-between; align-items:baseline;
+  gap:.75rem; padding:.5rem .75rem }
+.wd-ringkas > div + div{ border-top:1px solid rgba(0,0,0,.125) }
+.wd-ringkas dt{ font-weight:400; color:#6c757d; margin:0 }
+.wd-ringkas dd{ margin:0; font-weight:700; text-align:right }
+#wdSaldo{ font-size:1.15rem }
+.tema-gelap .wd-ringkas, .tema-gelap .wd-ringkas > div + div{ border-color:rgba(255,255,255,.15) }
+.tema-gelap .wd-ringkas dt{ color:#adb5bd }
+
+/* Mutasi: baris keluar diberi warna agar mudah dibedakan. */
+@media (max-width: 575.98px){
+  /* Keterangan boleh turun baris agar kolom Saldo muat di layar HP. */
+  #mutTable .mut-ket{ white-space:normal; min-width:6.5rem }
+  #mutTable td, #mutTable th{ padding-left:.3rem; padding-right:.3rem }
+  #mutTable .mut-ket small:not(.d-block){ display:block }
+}
+#mutTbody .keluar{ color:var(--ks-danger) }
+#mutTbody .masuk { color:var(--ks-green-dark) }
+.tema-gelap #mutTbody .masuk{ color:#81c784 }
+.tema-gelap #mutTbody .keluar{ color:#ef9a9a }
+
+/* ---- Modal warisan ----------------------------------------
+   user.js membuka modal dengan menambah class "open", bukan lewat
+   modal Bootstrap. Aturan .modal.open lebih spesifik daripada
+   .modal milik Bootstrap, jadi selalu menang.                  */
+.modal{ overflow: auto; }
+.modal.open{ display: block; }
+.modal__backdrop{ position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+.modal__content{
+  position: relative; z-index: 1; margin: 7vh auto; width: min(520px, 94vw);
+  background: #fff; border-radius: .5rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.3); padding: 1.25rem;
+}
+.modal__content label{ display: block; font-weight: 600; margin-bottom: .75rem; }
+.modal__content .actions{ display: flex; gap: .5rem; }
+
+/* ---- Kolom password & pengukur kekuatan ------------------- */
+.pw-wrap{ position: relative; display: block }
+.pw-wrap input{
+  width: 100%; padding: .375rem .75rem; padding-right: 2.75rem;
+  font-size: .875rem; font-weight: 400; line-height: 1.5; color: #495057;
+  background-color: #fff; border: 1px solid #ced4da; border-radius: .25rem;
+  margin-top: .25rem;
+}
+.pw-toggle{
+  position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+  width: 2.1rem; height: 2.1rem; border-radius: .25rem; cursor: pointer;
+  border: 1px solid #ced4da; background: #f8f9fa; line-height: 1;
+}
+.pw-toggle.active{ background: #e8f5e9 }
+
+.pw-meter{ display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0 }
+.pw-meter__bar{
+  flex: 1; height: .5rem; border-radius: .5rem;
+  background: #e9ecef; position: relative; overflow: hidden;
+}
+.pw-meter__bar::after{
+  content: ''; position: absolute; inset: 0 100% 0 0; border-radius: .5rem;
+  background: linear-gradient(90deg,#ef5350,#ffca28,#66bb6a);
+  transition: inset .22s;
+}
+.pw-meter--25  .pw-meter__bar::after{ inset: 0 75% 0 0 }
+.pw-meter--50  .pw-meter__bar::after{ inset: 0 50% 0 0 }
+.pw-meter--75  .pw-meter__bar::after{ inset: 0 25% 0 0 }
+.pw-meter--100 .pw-meter__bar::after{ inset: 0 0 0 0 }
+.pw-meter__text{ font-size: .75rem; color: #45614c }
+.pw-hint{ font-size: .75rem; color: #6c757d; margin-top: .4rem }
+
+/* ---- Notifikasi ------------------------------------------
+   Dinamai ks-toast agar tidak bertabrakan dengan komponen .toast
+   milik Bootstrap. user.js mengatur display lalu menambah .show. */
+.ks-toast{
+  display: none;
+  position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 1rem);
+  z-index: 2000; max-width: min(420px, 92vw);
+  padding: .7rem 1.1rem; border-radius: .5rem;
+  background: var(--ks-green); color: #fff;
+  font-size: .875rem; font-weight: 600; text-align: center;
+  box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.25);
+  opacity: 0; transition: opacity .2s ease, transform .2s ease;
+}
+.ks-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+.ks-toast.bad { background: var(--ks-danger); }

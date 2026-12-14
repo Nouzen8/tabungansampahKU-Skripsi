@@ -1,0 +1,254 @@
+/* =========================================================
+   user.css — Polished typography & layout
+   - Skala font konsisten, line-height pas
+   - Angka sejajar (tabular-nums) untuk saldo & tabel
+   - Ghost button adaptif (gelap/terang) tanpa ubah HTML
+   - Tabel & map rapi di dalam card, tanpa gap kosong
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+/* ---------- Tokens ---------- */
+:root{
+  --brand:#2e7d32; --brand2:#1b5e20;
+  --bg:#f4fbf4; --bg2:#ffffff; --card:#fff;
+  --ink:#102114; --muted:#6b7a6f;
+  --line:#e3eee4; --shadow:0 18px 46px rgba(16,24,20,.12);
+  --rad:16px; --rad-sm:12px;
+  --t-fast:120ms; --t-med:220ms;
+  --z-top:1000; --z-modal:1300; --z-toast:1400;
+  --wrap: min(1100px, 92vw);
+
+  /* tipografi */
+  --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-15:15px; --fs-16:16px; --fs-18:18px; --fs-22:22px;
+}
+
+/* ---------- Reset ringan ---------- */
+*{ box-sizing:border-box }
+html,body{ height:100%; margin:0 }
+body{
+  min-height:100svh; display:flex; flex-direction:column; color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  font-size:var(--fs-15); line-height:1.6;
+  background:
+    radial-gradient(900px 420px at -10% -10%, rgba(102,187,106,.10), transparent 40%),
+    radial-gradient(900px 420px at 120% 120%, rgba(46,125,50,.08), transparent 40%),
+    linear-gradient(var(--bg2), var(--bg));
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1{ font-size:var(--fs-22); line-height:1.25; margin:0 }
+h2{ font-size:var(--fs-18); line-height:1.3; margin:0 }
+h3{ font-size:var(--fs-16); line-height:1.3; margin:0 }
+p{ margin:0 }
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:var(--z-top);
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding:10px 16px; color:#fff;
+  background:linear-gradient(90deg,var(--brand2),var(--brand));
+  border-bottom:1px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 26px rgba(0,0,0,.12);
+}
+.brand{ font-weight:800; display:flex; align-items:center; gap:8px; letter-spacing:.2px }
+.logo{ font-size:20px }
+.right{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.role-pill{
+  font:700 var(--fs-12)/1 Inter; padding:6px 10px; border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28)
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  border:0; padding:10px 12px; border-radius:10px; cursor:pointer;
+  font-weight:700; letter-spacing:.2px;
+  color:#fff; background:linear-gradient(135deg,var(--brand),var(--brand2));
+  box-shadow:0 12px 24px rgba(46,125,50,.18);
+  transition:transform var(--t-fast), filter var(--t-med), box-shadow var(--t-med);
+}
+.btn:hover{ transform:translateY(-1px); filter:brightness(1.04) }
+.btn:active{ transform:translateY(0) scale(.98) }
+.btn:focus-visible{ outline:3px solid #a6e4aa; outline-offset:2px }
+
+/* ghost tombol default untuk LATAR TERANG (contoh: modal/halaman)  */
+.btn.ghost{
+  background:#fff; color:var(--brand2);
+  border:1px solid #cfe8d3; box-shadow:none;
+}
+.btn.ghost:hover{ filter:none; box-shadow:0 4px 14px rgba(46,125,50,.10) }
+
+/* ghost di topbar (latar gelap) – tanpa ubah HTML */
+.topbar .btn.ghost{
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);
+  color:#fff;
+}
+
+/* tombol danger */
+.btn.danger{ background:linear-gradient(135deg,#e53935,#c62828) }
+
+/* ---------- Welcome ---------- */
+.welcome{
+  width:var(--wrap); margin:12px auto 8px; padding:12px 14px;
+  background:#e8f5e9; color:#1b5e20; border:1px solid #cfe8d3; border-radius:14px;
+  box-shadow:0 10px 20px rgba(0,0,0,.06);
+  font-size:var(--fs-15);
+}
+
+/* ---------- Stat cards ---------- */
+.stats{
+  width:var(--wrap); margin:8px auto 12px;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+}
+.stat-card{
+  display:flex; gap:12px; align-items:center;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--rad);
+  box-shadow:var(--shadow); padding:14px; min-height:84px;
+}
+.stat-card .icon{ font-size:28px }
+.stat-card .label{ font-weight:700; color:#36543d; font-size:var(--fs-13) }
+.stat-card .value{
+  font-size:var(--fs-22); font-weight:800; color:var(--brand2);
+  font-variant-numeric: tabular-nums; /* angka sejajar */
+}
+
+/* ---------- Grid utama ---------- */
+.grid{
+  width:var(--wrap); margin:0 auto 16px;
+  display:grid; grid-template-columns:1.2fr .8fr; gap:14px;
+}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--rad);
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.card-head{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px; border-bottom:1px solid var(--line)
+}
+.card-head h3{ font-weight:800; letter-spacing:.2px }
+
+/* ---------- Tarik Saldo ---------- */
+.wd-card{ width:var(--wrap); margin:0 auto 16px }
+.wd-body{ padding:12px; display:flex; flex-direction:column; gap:14px }
+.wd-form{ display:flex; flex-wrap:wrap; align-items:end; gap:12px }
+.wd-form label{ display:flex; flex-direction:column; gap:6px; font-weight:700; color:#36543d; font-size:var(--fs-13); flex:1 1 220px }
+.wd-form input{ padding:10px 12px; border-radius:10px; border:1px solid var(--line); font-size:var(--fs-15); font-family:inherit }
+.wd-form .actions{ display:flex; align-items:center }
+.wd-form .hint{ flex-basis:100%; padding:0; margin:0 }
+
+.lock-pill{ padding:6px 10px; border-radius:999px; font-weight:700; font-size:var(--fs-12) }
+.lock-pill.locked{ background:#fdecea; color:#c62828 }
+.lock-pill.unlocked{ background:#e8f5e9; color:var(--brand2) }
+
+.status-pill{ padding:4px 8px; border-radius:999px; font-weight:700; font-size:var(--fs-12); white-space:nowrap }
+.status-pill.pending{ background:#fff3e0; color:#e65100 }
+.status-pill.disetujui{ background:#e8f5e9; color:var(--brand2) }
+.status-pill.ditolak{ background:#fdecea; color:#c62828 }
+
+/* ---------- Toolbar ---------- */
+.tools{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px }
+.search{ position:relative }
+.search input{
+  padding:10px 34px 10px 12px; border-radius:10px; border:1px solid #dfe9e2; background:#fff;
+  transition:border-color var(--t-fast), box-shadow var(--t-fast);
+  font-size:var(--fs-14);
+}
+.search input::placeholder{ color:#97a59a }
+.search input:focus{ outline:none; border-color:#bfe4c2; box-shadow:0 0 0 4px rgba(46,125,50,.12) }
+.search .x{
+  position:absolute; right:6px; top:50%; transform:translateY(-50%);
+  width:26px; height:26px; border-radius:50%; border:1px solid #dfe9e2; background:#fff; cursor:pointer;
+}
+.select{
+  padding:10px 12px; border-radius:10px; border:1px solid #dfe9e2; background:#fff;
+  font-size:var(--fs-14);
+  transition:border-color var(--t-fast), box-shadow var(--t-fast)
+}
+.select:focus{ outline:none; border-color:#bfe4c2; box-shadow:0 0 0 4px rgba(46,125,50,.12) }
+
+/* ---------- Table ---------- */
+.table-wrap{ overflow:auto }
+table{ width:100%; border-collapse:separate; border-spacing:0; min-width:720px }
+thead th{
+  position:sticky; top:0; z-index:1;
+  background:#f3fbf4; border-bottom:1px solid var(--line);
+  text-align:left; padding:12px; font-weight:800; color:#18421e; font-size:var(--fs-14);
+  box-shadow:0 1px 0 0 var(--line), 0 6px 14px rgba(0,0,0,.04);
+}
+td, th{ padding:12px; border-bottom:1px solid var(--line) }
+tbody td{ font-size:var(--fs-14); vertical-align:top }
+tbody tr:nth-child(even){ background:rgba(46,125,50,.03) }
+tbody tr:hover{ background:rgba(46,125,50,.07) }
+tbody td:nth-child(1),
+tbody td:nth-child(4){ text-align:right; font-variant-numeric: tabular-nums }
+.empty{ text-align:center; color:#718074 }
+
+/* Hilangkan “ruang kosong aneh” di bagian bawah card tabel */
+.card > .table-wrap:last-child{ margin-bottom:-1px } /* rapetin tepi bawah */
+
+/* ---------- Map ---------- */
+.map{ width:100%; height:420px; border-top:1px solid var(--line) }
+.card .hint{ padding:10px 12px 14px; color:#6c7b6f; font-size:var(--fs-12) }
+
+/* ---------- Footer ---------- */
+.footer{
+  display:flex; justify-content:center; gap:12px; align-items:center;
+  padding:12px; color:#fff; font-size:var(--fs-14);
+  background:linear-gradient(90deg,var(--brand2),var(--brand))
+}
+
+/* ---------- Modal ---------- */
+.modal{ position:fixed; inset:0; display:none; z-index:var(--z-modal) }
+.modal.open{ display:block }
+.modal__backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.35) }
+.modal__content{
+  position:relative; z-index:1; margin:8vh auto; width:min(520px,92vw);
+  background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+  padding:18px;
+}
+.modal h3{ margin:0 0 10px; font-size:var(--fs-18) }
+.modal label{ display:flex; flex-direction:column; gap:6px; font-weight:700; font-size:var(--fs-13); margin:10px 0 }
+.modal input{
+  padding:10px 12px; border:1px solid #dfe9e2; border-radius:10px; background:#fff;
+  font-size:var(--fs-14);
+  transition:border-color var(--t-fast), box-shadow var(--t-fast)
+}
+.modal input:focus{ outline:none; border-color:#bfe4c2; box-shadow:0 0 0 4px rgba(46,125,50,.12) }
+.modal .actions{ display:flex; gap:10px; margin-top:12px }
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed; left:50%; bottom:16px; transform:translateX(-50%) translateY(20px);
+  background:#1b5e20; color:#fff; padding:10px 14px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.14);
+  opacity:0; pointer-events:none; transition:all var(--t-med); display:none; z-index:var(--z-toast);
+}
+.toast.bad{ background:#c62828 }
+.toast.show{ opacity:1; display:block; transform:translateX(-50%) translateY(0) }
+
+/* ---------- Scrollbar (WebKit) ---------- */
+.table-wrap::-webkit-scrollbar, body::-webkit-scrollbar{ height:10px; width:10px }
+.table-wrap::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg, #cfe8d3, #bfe4c2);
+  border-radius:999px; border:2px solid transparent; background-clip:padding-box;
+}
+.table-wrap::-webkit-scrollbar-track, body::-webkit-scrollbar-track{ background:transparent }
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .stats{ grid-template-columns:repeat(3,1fr); width:var(--wrap) }
+  .grid { grid-template-columns:1fr; width:var(--wrap) }
+  .map{ height:360px }
+}
+@media (max-width:700px){
+  .stats{ grid-template-columns:1fr }
+  .topbar .role-pill{ display:none }
+  table{ min-width:640px }
+  .btn{ padding:10px 12px }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:1ms !important; transition-duration:1ms !important }
+}

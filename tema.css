@@ -1,0 +1,127 @@
+/* ===========================================================
+   tema.css — Mode gelap untuk seluruh situs
+   Dimuat PALING AKHIR di <head> setiap halaman.
+
+   Cara kerjanya:
+     tema.js menempelkan dua class pada elemen <html>
+       .tema-gelap  -> dipakai halaman ber-CSS sendiri
+                       (home.css, login.css)
+       .dark-mode   -> dipakai AdminLTE pada ketiga dashboard.
+                       AdminLTE menulis 5.528 aturan .dark-mode
+                       sebagai selector keturunan, sehingga tetap
+                       berlaku meski class-nya dipasang di <html>,
+                       bukan di <body>.
+
+   Kelas dipasang sebelum halaman digambar, jadi tidak ada kedipan
+   putih saat memuat.
+   =========================================================== */
+
+/* =====================================================
+   1. AdminLTE — jaring pengaman
+   Aturan ".dark-mode{...}" milik AdminLTE menata elemen yang
+   MEMBAWA class-nya. Karena class kita pasang di <html>, <body>
+   tidak ikut terwarnai. Dua baris ini menutup celah itu.
+   ===================================================== */
+html.dark-mode,
+html.dark-mode body{
+  background-color:#454d55;
+  color:#fff;
+}
+
+/* =====================================================
+   2. Palet gelap untuk halaman ber-CSS sendiri
+   Variabel di bawah menimpa :root milik home.css & login.css,
+   sehingga sebagian besar komponen ikut gelap dengan sendirinya.
+   ===================================================== */
+html.tema-gelap{
+  /* dipakai home.css */
+  --ink:#e6efe8;
+  --muted:#9aa8a0;
+  --bg:#0f1511;
+  --card:#18211b;
+  --line:#28332b;
+  --shadow:0 18px 48px rgba(0,0,0,.55);
+
+  /* dipakai login.css */
+  --bg1:#0f1511;
+  --bg2:#131c16;
+  --brand-2:#66bb6a;
+
+  color-scheme: dark;   /* scrollbar & kolom isian ikut gelap */
+}
+html.tema-gelap body{ background:var(--bg); color:var(--ink); }
+
+/* -----------------------------------------------------
+   2a. Sisa warna terang yang ditulis mati di home.css
+   (tidak lewat variabel, jadi harus ditimpa satu per satu)
+   ----------------------------------------------------- */
+html.tema-gelap #siteHeader{ background:rgba(15,21,17,.78); border-bottom-color:var(--line) }
+html.tema-gelap #siteHeader.scrolled{ background:rgba(15,21,17,.94) }
+html.tema-gelap .btn-ghost,
+html.tema-gelap .mobile-links .btn-ghost{ background:var(--card) !important; color:var(--ink) !important; border-color:var(--line) }
+html.tema-gelap .stat,
+html.tema-gelap .map-card,
+html.tema-gelap .cara-note,
+html.tema-gelap .harga-card,
+html.tema-gelap .totop{ background:var(--card); color:var(--ink); border-color:var(--line) }
+html.tema-gelap .card{ background:var(--card); border-color:var(--line) }
+html.tema-gelap .cta-inner{ background:linear-gradient(135deg,#16271a,#18211b) }
+html.tema-gelap .harga-tools input{ background:#101811; color:var(--ink); border-color:var(--line) }
+html.tema-gelap .harga-table thead th{ background:#131c16; border-bottom-color:var(--line) }
+html.tema-gelap .harga-table td{ border-bottom-color:var(--line) }
+html.tema-gelap .harga-table tbody tr:hover{ background:#131c16 }
+html.tema-gelap .harga-note{ background:#131c16; border-top-color:var(--line) }
+html.tema-gelap .section-sub,
+html.tema-gelap .hint{ color:var(--muted) }
+
+/* -----------------------------------------------------
+   2b. Sisa warna terang yang ditulis mati di login.css
+   ----------------------------------------------------- */
+html.tema-gelap .right{ background:var(--bg) }
+html.tema-gelap .tabs{ background:var(--card); border-color:var(--line) }
+html.tema-gelap .tab{ color:var(--muted) }
+html.tema-gelap .tab:hover{ background:rgba(102,187,106,.14); color:#8fd694 }
+html.tema-gelap .tab.active{ background:#16271a; color:#8fd694 }
+html.tema-gelap .form{ background:rgba(24,33,27,.92); border-color:var(--line) }
+html.tema-gelap .form h2{ color:var(--ink) }
+html.tema-gelap input,
+html.tema-gelap select,
+html.tema-gelap textarea{ background:#101811; color:var(--ink); border-color:var(--line) }
+html.tema-gelap input::placeholder{ color:#7c8a81 }
+html.tema-gelap .alert.success{ background:linear-gradient(180deg,#16271a,#18211b); color:var(--ink) }
+
+/* =====================================================
+   3. Tombol ganti tema
+   Satu gaya dipakai di semua halaman. Ikon bulan/matahari
+   ditukar tema.js lewat atribut data-tema.
+   ===================================================== */
+.tombol-tema{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; padding:0;
+  border:1px solid rgba(0,0,0,.12); border-radius:999px;
+  background:rgba(255,255,255,.9); color:#1b5e20;
+  font-size:16px; line-height:1; cursor:pointer;
+  transition:background .18s ease, color .18s ease, transform .18s ease;
+}
+.tombol-tema:hover{ transform:translateY(-1px) }
+.tombol-tema:focus-visible{ outline:2px solid #2e7d32; outline-offset:2px }
+
+html.tema-gelap .tombol-tema{
+  background:var(--card); color:#f6c453; border-color:var(--line);
+}
+
+/* Di navbar AdminLTE, tombol mengikuti gaya nav-link agar menyatu */
+.navbar .tombol-tema{
+  width:auto; height:auto; padding:.5rem 1rem;
+  background:transparent; border:0; border-radius:.25rem;
+  color:rgba(0,0,0,.5); font-size:1rem;
+}
+.navbar .tombol-tema:hover{ color:rgba(0,0,0,.7); transform:none }
+html.dark-mode .navbar .tombol-tema{ color:rgba(255,255,255,.75) }
+html.dark-mode .navbar .tombol-tema:hover{ color:#fff }
+
+/* Pada halaman masuk/daftar tombol melayang di pojok kanan atas */
+.tombol-tema--pojok{
+  position:fixed; top:16px; right:16px; z-index:60;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
