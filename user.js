@@ -193,6 +193,16 @@
       'Isi nominal hingga sebesar saldo tersedia. Uang diserahkan tunai oleh pengepul setelah pengajuan disetujui.';
   }
 
+  /* Sisa waktu kunci. Di bawah satu hari ditampilkan dalam jam atau menit,
+     karena "1 hari lagi" menyesatkan bila kunci terbuka beberapa menit lagi. */
+  function sisaTeks(j){
+    const d = Number(j.sisa_detik);
+    if (!isFinite(d)) return `${j.days_left} hari lagi`;
+    if (d >= 86400) return `${Math.ceil(d / 86400)} hari lagi`;
+    if (d >= 3600)  return `${Math.ceil(d / 3600)} jam lagi`;
+    return `${Math.max(1, Math.ceil(d / 60))} menit lagi`;
+  }
+
   async function loadWithdrawInfo(){
     if (!wdLock) return;
     try{
@@ -205,7 +215,7 @@
         wdLock.textContent = 'Bisa ditarik';
         wdLock.className = 'lock-pill unlocked';
       } else {
-        wdLock.textContent = j.first_tx ? `Terkunci — ${j.days_left} hari lagi` : 'Belum ada setoran';
+        wdLock.textContent = j.first_tx ? `Terkunci — ${sisaTeks(j)}` : 'Belum ada setoran';
         wdLock.className = 'lock-pill locked';
       }
       const elSaldo = $('#wdSaldo'), elStatus = $('#wdStatus');

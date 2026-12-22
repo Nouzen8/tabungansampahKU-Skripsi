@@ -42,25 +42,33 @@ function withdrawal_eligibility($conn, $id_user){
     $st->close();
   }
 
-  $first_tx = null;
-  if ($st = $conn->prepare("SELECT MIN(tanggal) FROM `transaction` WHERE id_user=?")) {
+  /* Kunci deposito dihitung seluruhnya dengan jam basis data. Waktu setoran
+     disimpan oleh NOW() milik MySQL (jam Windows, WIB), sedangkan PHP di
+     XAMPP memakai zona waktu bawaan php.ini (Europe/Berlin) bila tidak
+     diatur. Membandingkan strtotime() atas teks waktu basis data dengan
+     time() milik PHP membuat kunci terbuka enam jam terlambat; selisih ini
+     ditemukan saat uji batas 30 x 24 jam pada 22 Desember 2026. */
+  $first_tx = null; $unlock_at = null; $unlocked = false; $sisa_detik = null;
+  if ($st = $conn->prepare("SELECT MIN(tanggal),
+                                   MIN(tanggal) + INTERVAL 30 DAY,
+                                   NOW() >= MIN(tanggal) + INTERVAL 30 DAY,
+                                   TIMESTAMPDIFF(SECOND, NOW(), MIN(tanggal) + INTERVAL 30 DAY)
+                              FROM `transaction` WHERE id_user=?")) {
     $st->bind_param("i", $id_user);
-    $st->execute(); $st->bind_result($ft);
-    if ($st->fetch()) $first_tx = $ft;
+    $st->execute(); $st->bind_result($ft, $ua, $ul, $sd);
+    if ($st->fetch() && $ft !== null) {
+      $first_tx = $ft; $unlock_at = substr((string)$ua, 0, 19);
+      $unlocked = (int)$ul === 1; $sisa_detik = max(0, (int)$sd);
+    }
     $st->close();
   }
 
-  $unlocked = false; $unlock_date = null; $unlock_at = null; $days_left = null;
+  $unlock_date = $unlock_at ? substr($unlock_at, 0, 10) : null;
+  $days_left   = null;
   if ($first_tx) {
-    $unlock_ts   = strtotime($first_tx) + 30*86400;
-    $unlock_date = date('Y-m-d', $unlock_ts);
     /* Tenggang dihitung 30 x 24 jam sampai tingkat menit, jadi warga
-       perlu tahu JAM-nya juga, bukan hanya tanggal. Tanpa jam, warga
-       yang mencoba pagi hari pada "tanggal buka" bisa ditolak padahal
-       sistem tidak salah. */
-    $unlock_at   = date('Y-m-d H:i:s', $unlock_ts);
-    $unlocked    = time() >= $unlock_ts;
-    $days_left   = $unlocked ? 0 : (int)ceil(($unlock_ts - time()) / 86400);
+       perlu tahu JAM-nya juga, bukan hanya tanggal. */
+    $days_left = $unlocked ? 0 : (int)ceil($sisa_detik / 86400);
   }
 
   /* Pengajuan yang masih menunggu. Disertakan di sini agar halaman
@@ -78,6 +86,7 @@ function withdrawal_eligibility($conn, $id_user){
     'saldo'          => $saldo,
     'first_tx'       => $first_tx,
     'unlocked'       => $unlocked,
+    'sisa_detik'     => $sisa_detik,
     'unlock_date'    => $unlock_date,
     'unlock_at'      => $unlock_at,
     'days_left'      => $days_left,
@@ -983,7 +992,7 @@ if ($st=$conn->prepare("SELECT saldo FROM saldo WHERE id_user=? LIMIT 1")){
 })();
 </script>
 
-<script src="user.js?v=13" defer></script>
+<script src="user.js?v=14" defer></script>
 <script src="tema.js?v=1"></script>
 </body>
 </html>

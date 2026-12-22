@@ -17,6 +17,20 @@ skripsi. PHP native, MySQL/MariaDB (XAMPP), Bootstrap 4.6, AdminLTE 3.2, Leaflet
 Salinan basis data pengembangan (akun, transaksi, saldo, titik lokasi) tidak disertakan
 karena berisi nama dan nomor telepon. Membutuhkan PHP 8.0 atau lebih baru.
 
+## Pembaruan 22 Desember 2026 (malam) — kunci deposito memakai jam basis data
+
+Ditemukan saat uji batas 30 × 24 jam (KH-03): 88 detik setelah batas, halaman
+Tarik Saldo masih terkunci.
+
+- `user.php`: `withdrawal_eligibility()` dulu membandingkan `strtotime()` atas
+  waktu setoran dari basis data dengan `time()` milik PHP. Waktu setoran
+  disimpan oleh `NOW()` MySQL (jam Windows, WIB), sedangkan PHP di XAMPP memakai
+  zona waktu bawaan `php.ini` (Europe/Berlin), sehingga kunci terbuka enam jam
+  terlambat. Sekarang status kunci, waktu buka, dan sisa detik dihitung di SQL
+  dengan `NOW()` dan `MIN(tanggal) + INTERVAL 30 DAY`.
+- `user.js` (v=14): lencana menampilkan sisa dalam jam atau menit bila kurang
+  dari satu hari, bukan "1 hari lagi".
+
 ## Pembaruan 22 Desember 2026 — perbaikan tampilan dari uji di telepon genggam
 
 Ditemukan saat penulis membuka sistem di HP Android melalui hotspot laptop.
