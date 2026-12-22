@@ -82,6 +82,11 @@ img{max-width:100%; display:block}
   background:transparent; 
   border-color:#bfe4c2;
 }
+/* Di atas foto latar hero, hijau tua var(--brand2) nyaris tidak terbaca
+   (terlihat saat diuji di HP, 22 Des 2026). Tombol sekunder hero memakai
+   teks putih dengan garis tepi terang. */
+.hero-cta .btn-outline{ color:#fff; border-color:rgba(255,255,255,.75) }
+.hero-cta .btn-outline:hover{ background:rgba(255,255,255,.12) }
 
 /* Ripple (pure CSS) */
 .ripple:after{

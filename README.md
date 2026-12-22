@@ -17,6 +17,19 @@ skripsi. PHP native, MySQL/MariaDB (XAMPP), Bootstrap 4.6, AdminLTE 3.2, Leaflet
 Salinan basis data pengembangan (akun, transaksi, saldo, titik lokasi) tidak disertakan
 karena berisi nama dan nomor telepon. Membutuhkan PHP 8.0 atau lebih baru.
 
+## Pembaruan 22 Desember 2026 — perbaikan tampilan dari uji di telepon genggam
+
+Ditemukan saat penulis membuka sistem di HP Android melalui hotspot laptop.
+
+- `mobile.css` (v=4): kotak cari daftar harga di beranda setinggi 250 px pada
+  layar sempit, karena `flex-basis` 250px berlaku sebagai tinggi ketika arah
+  flex menjadi kolom; ikon kaca pembesar jatuh jauh di bawah isian. Sekarang
+  `flex:0 0 auto`, tinggi mengikuti isian (41 px).
+- `home.css` (v=16): tombol "Lihat daftar harga" di atas foto hero memakai teks
+  putih dan garis tepi terang; sebelumnya hijau tua yang nyaris tak terbaca.
+- `tema.css` (v=2): pada tema gelap, bagian peta tidak lagi memudar ke hijau
+  muda di bagian bawah, dan keterangan "Titik pengepul aktif" kini terbaca.
+
 ## Pembaruan 14 Desember 2026 (siang) — perbaikan hasil uji kotak hitam
 
 - **KH-11-05 (ukuran tombol):** tombol ikon `.btn-xs` pada tabel super admin hanya

@@ -789,8 +789,8 @@ $me = htmlspecialchars($_SESSION['nama'] ?? 'Super Admin', ENT_QUOTES, 'UTF-8');
 
   <!-- Mode gelap diterapkan SEBELUM halaman digambar agar tidak berkedip putih -->
   <script>(function(){try{var t=localStorage.getItem('tema');if(t!=='terang'&&(t==='gelap'||matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('tema-gelap','dark-mode');}}catch(e){}})();</script>
-  <link rel="stylesheet" href="tema.css?v=1"/>
-  <link rel="stylesheet" href="mobile.css?v=3"/>
+  <link rel="stylesheet" href="tema.css?v=2"/>
+  <link rel="stylesheet" href="mobile.css?v=4"/>
   <link rel="stylesheet" href="desain.css?v=1"/>
 </head>
 

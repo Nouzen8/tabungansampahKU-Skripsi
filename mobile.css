@@ -86,7 +86,11 @@
      .harga-hitung dihapus karena teksnya sudah menyatu di dalam catatan
      kaki kartu, sehingga perataan kanan tidak lagi berpengaruh. */
   .harga-tools{ flex-direction:column; align-items:stretch }
-  .harga-cari{ max-width:none }
+  /* flex-basis 250px dari home.css berlaku sebagai TINGGI ketika arah
+     flex menjadi kolom, sehingga kotak cari setinggi 250 px dan ikon kaca
+     pembesar jatuh jauh di bawah isian (terlihat saat diuji di HP,
+     22 Des 2026). Pada tata letak kolom, tingginya mengikuti isian. */
+  .harga-cari{ max-width:none; flex:0 0 auto }
 }
 
 /* =====================================================

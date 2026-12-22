@@ -66,6 +66,11 @@ html.tema-gelap .harga-card,
 html.tema-gelap .totop{ background:var(--card); color:var(--ink); border-color:var(--line) }
 html.tema-gelap .card{ background:var(--card); border-color:var(--line) }
 html.tema-gelap .cta-inner{ background:linear-gradient(135deg,#16271a,#18211b) }
+/* Bagian peta: gradasi bawaan home.css berakhir di hijau sangat muda dan
+   keterangan peta berwarna gelap; keduanya tidak terbaca pada tema gelap
+   (terlihat saat diuji di HP, 22 Des 2026). */
+html.tema-gelap .maps{ background:linear-gradient(180deg, transparent, #101811) }
+html.tema-gelap .map-legend{ color:var(--muted) }
 html.tema-gelap .harga-tools input{ background:#101811; color:var(--ink); border-color:var(--line) }
 html.tema-gelap .harga-table thead th{ background:#131c16; border-bottom-color:var(--line) }
 html.tema-gelap .harga-table td{ border-bottom-color:var(--line) }
