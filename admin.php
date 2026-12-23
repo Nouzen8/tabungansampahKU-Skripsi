@@ -654,7 +654,7 @@ $js2  = 'admin.ui.js?v=' . (file_exists('admin.ui.js') ? filemtime('admin.ui.js'
   <link rel="stylesheet" href="<?= $css ?>">
   <!-- Mode gelap diterapkan SEBELUM halaman digambar agar tidak berkedip putih -->
   <script>(function(){try{var t=localStorage.getItem('tema');if(t!=='terang'&&(t==='gelap'||matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('tema-gelap','dark-mode');}}catch(e){}})();</script>
-  <link rel="stylesheet" href="tema.css?v=3"/>
+  <link rel="stylesheet" href="tema.css?v=4"/>
   <link rel="stylesheet" href="mobile.css?v=4"/>
   <link rel="stylesheet" href="desain.css?v=1"/></head>
 

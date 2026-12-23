@@ -138,3 +138,7 @@ html.dark-mode .callout a:not(.btn),
 body.dark-mode .callout a:not(.btn){ color:#8fd694 }
 html.dark-mode .callout a:not(.btn):hover,
 body.dark-mode .callout a:not(.btn):hover{ color:#b9e8bc }
+
+/* Ikon menu beranda: garisnya berwarna gelap sehingga nyaris hilang di atas
+   bilah navigasi tema gelap (terlihat saat diuji di HP, 23 Des 2026). */
+html.tema-gelap .nav-toggle span{ background:#e8f0e9 }

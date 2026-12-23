@@ -19,10 +19,12 @@ karena berisi nama dan nomor telepon. Membutuhkan PHP 8.0 atau lebih baru.
 
 ## Pembaruan 23 Desember 2026 — tautan pada kotak pemberitahuan di tema gelap
 
-- `tema.css` (v=3): tautan "harga sampah" dan "lokasi pengepul" pada kotak
+- `tema.css` (v=4): tautan "harga sampah" dan "lokasi pengepul" pada kotak
   "Akun Anda belum diverifikasi" nyaris tidak terbaca di tema gelap karena
   warna bawaan AdminLTE hampir sama dengan latar kotak. Sekarang hijau muda.
   Ditemukan saat menjalankan skenario layanan di telepon genggam.
+- `tema.css` (v=4): ikon menu (tiga garis) di beranda kini terang pada tema
+  gelap; sebelumnya nyaris tidak terlihat.
 
 ## Pembaruan 22 Desember 2026 (malam) — kunci deposito memakai jam basis data
 
