@@ -17,6 +17,13 @@ skripsi. PHP native, MySQL/MariaDB (XAMPP), Bootstrap 4.6, AdminLTE 3.2, Leaflet
 Salinan basis data pengembangan (akun, transaksi, saldo, titik lokasi) tidak disertakan
 karena berisi nama dan nomor telepon. Membutuhkan PHP 8.0 atau lebih baru.
 
+## Pembaruan 23 Desember 2026 — tautan pada kotak pemberitahuan di tema gelap
+
+- `tema.css` (v=3): tautan "harga sampah" dan "lokasi pengepul" pada kotak
+  "Akun Anda belum diverifikasi" nyaris tidak terbaca di tema gelap karena
+  warna bawaan AdminLTE hampir sama dengan latar kotak. Sekarang hijau muda.
+  Ditemukan saat menjalankan skenario layanan di telepon genggam.
+
 ## Pembaruan 22 Desember 2026 (malam) — kunci deposito memakai jam basis data
 
 Ditemukan saat uji batas 30 × 24 jam (KH-03): 88 detik setelah batas, halaman

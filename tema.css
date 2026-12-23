@@ -130,3 +130,11 @@ html.dark-mode .navbar .tombol-tema:hover{ color:#fff }
   position:fixed; top:16px; right:16px; z-index:60;
   box-shadow:0 6px 18px rgba(0,0,0,.18);
 }
+
+/* Tautan di dalam kotak pemberitahuan: AdminLTE memberi warna #495057 yang
+   nyaris sama dengan latar kotak pada tema gelap (terlihat pada kotak "Akun
+   Anda belum diverifikasi" saat diuji di HP, 23 Des 2026). */
+html.dark-mode .callout a:not(.btn),
+body.dark-mode .callout a:not(.btn){ color:#8fd694 }
+html.dark-mode .callout a:not(.btn):hover,
+body.dark-mode .callout a:not(.btn):hover{ color:#b9e8bc }
