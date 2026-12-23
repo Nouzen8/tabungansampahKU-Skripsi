@@ -17,6 +17,18 @@ skripsi. PHP native, MySQL/MariaDB (XAMPP), Bootstrap 4.6, AdminLTE 3.2, Leaflet
 Salinan basis data pengembangan (akun, transaksi, saldo, titik lokasi) tidak disertakan
 karena berisi nama dan nomor telepon. Membutuhkan PHP 8.0 atau lebih baru.
 
+## Pembaruan 23 Desember 2026 (malam) — lebar 360 px dan ukuran sasaran sentuh
+
+Ditemukan saat seluruh halaman diukur ulang pada lebar 360 px.
+
+- `mobile.css` (v=5): angka rupiah pada kotak ringkasan Laporan (super admin)
+  keluar dari kotaknya, sehingga halaman melebar menjadi 367 px. Ukuran hurufnya
+  kini mengikuti lebar layar dan halaman tepat 360 px.
+- `home.css` (v=17): titik penggeser gambar di beranda setinggi 9 px. Bentuknya
+  tetap kecil, tetapi area sentuhnya kini minimal 24 x 24 px.
+- `mobile.css` (v=5): tautan menu di kaki beranda dan tautan "Dashboard" di atas
+  judul halaman setinggi 20 px; pada perangkat sentuh kini 24 px.
+
 ## Pembaruan 23 Desember 2026 — tautan pada kotak pemberitahuan di tema gelap
 
 - `tema.css` (v=4): tautan "harga sampah" dan "lokasi pengepul" pada kotak

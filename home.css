@@ -1197,13 +1197,19 @@ html.tema-gelap .link-arrow{ color:var(--ink) }
   display:flex; flex-direction:column; align-items:center; gap:22px;
   flex:none; padding-bottom:4px;
 }
-.hero .dots{ margin:0 }
+/* Titik yang terlihat tetap kecil, tetapi area sentuhnya 24 px (KNF-02):
+   tombolnya transparan dan titiknya digambar oleh ::before. */
+.hero .dots{ margin:0; gap:0 }
 .hero .dots button{
-  width:9px; height:9px; background:rgba(255,255,255,.45); transform:none;
+  width:24px; height:24px; padding:0; background:none; transform:none;
+  display:grid; place-items:center;
 }
-.hero .dots button.active{
-  background:#fff; width:26px; transform:none;
+.hero .dots button::before{
+  content:""; width:9px; height:9px; border-radius:999px;
+  background:rgba(255,255,255,.45); transition:width .15s, background .15s;
 }
+.hero .dots button.active{ width:36px; background:none; transform:none }
+.hero .dots button.active::before{ width:26px; background:#fff }
 
 .hero-scroll{
   display:grid; place-items:center;

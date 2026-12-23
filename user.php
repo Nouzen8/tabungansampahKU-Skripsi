@@ -440,7 +440,7 @@ if ($st=$conn->prepare("SELECT saldo FROM saldo WHERE id_user=? LIMIT 1")){
   <!-- Mode gelap diterapkan SEBELUM halaman digambar agar tidak berkedip putih -->
   <script>(function(){try{var t=localStorage.getItem('tema');if(t!=='terang'&&(t==='gelap'||matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('tema-gelap','dark-mode');}}catch(e){}})();</script>
   <link rel="stylesheet" href="tema.css?v=4"/>
-  <link rel="stylesheet" href="mobile.css?v=4"/>
+  <link rel="stylesheet" href="mobile.css?v=5"/>
   <link rel="stylesheet" href="desain.css?v=1"/></head>
 
 <body class="hold-transition sidebar-mini layout-fixed layout-navbar-fixed">

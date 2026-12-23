@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- Mode gelap diterapkan SEBELUM halaman digambar agar tidak berkedip putih -->
   <script>(function(){try{var t=localStorage.getItem('tema');if(t!=='terang'&&(t==='gelap'||matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('tema-gelap','dark-mode');}}catch(e){}})();</script>
   <link rel="stylesheet" href="tema.css?v=4"/>
-  <link rel="stylesheet" href="mobile.css?v=4"/>
+  <link rel="stylesheet" href="mobile.css?v=5"/>
   <link rel="stylesheet" href="desain.css?v=1"/></head>
 <body>
   <button type="button" class="tombol-tema tombol-tema--pojok" title="Ganti mode gelap"></button>
