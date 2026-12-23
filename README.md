@@ -28,6 +28,10 @@ Ditemukan saat seluruh halaman diukur ulang pada lebar 360 px.
   tetap kecil, tetapi area sentuhnya kini minimal 24 x 24 px.
 - `mobile.css` (v=5): tautan menu di kaki beranda dan tautan "Dashboard" di atas
   judul halaman setinggi 20 px; pada perangkat sentuh kini 24 px.
+- `super_admin.php` dan `admin.php`: total berat pada kotak ringkasan Laporan
+  (super admin) dan Ikhtisar (admin) masih dipotong menjadi bilangan bulat,
+  misalnya 518 padahal jumlahnya 518,75 kg. Sisa dari sebelum migrasi 07;
+  sekarang desimalnya ditampilkan. Data dan tabel laporan tidak terpengaruh.
 
 ## Pembaruan 23 Desember 2026 — tautan pada kotak pemberitahuan di tema gelap
 

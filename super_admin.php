@@ -683,7 +683,7 @@ if ($action === 'laporanRingkas') {
   $ditarik = $conn->query("SELECT COALESCE(SUM(jumlah),0) s FROM penarikan WHERE status='disetujui'")->fetch_assoc();
   j([
     'n_transaksi'   => (int)$r['n'],
-    'total_kg'      => (int)$r['kg'],
+    'total_kg'      => round((float)$r['kg'], 2), // berat bisa desimal sejak migrasi 07
     'total_rp'      => (int)$r['rp'],
     'n_nasabah'     => (int)$r['nasabah'],
     'saldo_tersimpan'=> (int)($saldo['s'] ?? 0),

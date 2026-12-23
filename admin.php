@@ -230,9 +230,9 @@ if (isset($_GET['action'])) {
       }
 
       respond([
-        'hari_ini'   => ['n'=>(int)$hariIni['n'], 'kg'=>(int)$hariIni['kg'], 'rp'=>(int)$hariIni['rp']],
-        'semua'      => ['n'=>(int)$semua['n'],   'kg'=>(int)$semua['kg'],   'rp'=>(int)$semua['rp']],
-        'saya'       => ['n'=>(int)$saya['n'],    'kg'=>(int)$saya['kg'],    'rp'=>(int)$saya['rp']],
+        'hari_ini'   => ['n'=>(int)$hariIni['n'], 'kg'=>round((float)$hariIni['kg'], 2), 'rp'=>(int)$hariIni['rp']],
+        'semua'      => ['n'=>(int)$semua['n'],   'kg'=>round((float)$semua['kg'], 2),   'rp'=>(int)$semua['rp']],
+        'saya'       => ['n'=>(int)$saya['n'],    'kg'=>round((float)$saya['kg'], 2),    'rp'=>(int)$saya['rp']],
         'n_nasabah'  => (int)$nasabah['c'],
         'wd_pending' => $pending,
         'belum_verifikasi' => (int)$belum['c'],
